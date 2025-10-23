@@ -1,6 +1,6 @@
 # A basic REST API
 
-This is a basic REST API I created using node.js, express and mongoose.
+This is a basic REST API I created using **node.js**, **express** and **mongoose**. It exposes endpoints to perform **CRUD** (Create, Read, Update & Delete) operations in a collection named *'users'*.
 
 ## What is a REST API?
 
