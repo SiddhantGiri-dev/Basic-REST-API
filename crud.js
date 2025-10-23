@@ -25,3 +25,10 @@ export async function updateUser (username, data) {
 
     return result;
 }
+
+
+export async function deleteUser (username) {
+    const result = await User.deleteOne({username});
+
+    return result;
+}
