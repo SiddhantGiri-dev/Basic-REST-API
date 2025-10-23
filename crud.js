@@ -7,9 +7,9 @@ export async function getUsers(filter) {
 }
 
 export async function createUser(name, username, password) {
-    const user = new User({name, username, password});
+    let user = new User({name, username, password});
 
-    await user.save();
+    user = await user.save();
 
     return user;
 }

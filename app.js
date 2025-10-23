@@ -14,7 +14,8 @@ app.get("/", (req, res) => {
   res.end();
 });
 
-app.route("/users").get(async (req, res) => {
+app.route("/users")
+.get(async (req, res) => {
   const filter = req.body?.filter;
   let users;
 
@@ -29,7 +30,25 @@ app.route("/users").get(async (req, res) => {
     res.json({ users });
   } else {
     res.statusCode = 500;
-    res.send("Sorry. An unexpected error occured");
+    res.send("Sorry. An unexpected error occured!");
+  }
+})
+.post(async (req, res) => {
+  const newUser = req.body?.newUser;
+
+  if (newUser) {
+    let createdNewUser = await createUser(newUser.name, newUser.username, newUser.password);
+
+    if (createdNewUser) {
+      res.statusCode = 200;
+      res.json({user: createdNewUser});
+    } else {
+      res.statusCode = 500;
+      res.send("Sorry. An unexpected error occured!");
+    }
+  } else {
+    res.statusCode = 400;
+    res.send("New user's data not provided!");
   }
 });
 
