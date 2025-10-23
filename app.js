@@ -1,6 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
-import { getUsers, getUser, createUser } from "./crud.js";
+import { getUsers, getUser, createUser, updateUser } from "./crud.js";
 
 const app = express();
 const port = 3000;
@@ -52,7 +52,8 @@ app.route("/users")
   }
 });
 
-app.get("/users/:username", async (req, res) => {
+app.route("/users/:username")
+.get(async (req, res) => {
   const user = await getUser(req.params.username);
 
   if (user) {
@@ -61,6 +62,19 @@ app.get("/users/:username", async (req, res) => {
   } else {
     res.statusCode = 400;
     res.send("Couldn't find the user!");
+  }
+})
+.put(async (req, res) => {
+  const newData = req.body.newData;
+
+  const response = await updateUser(req.params.username, newData);
+
+  if (response) {
+    res.statusCode = 200;
+    res.json(response);
+  } else {
+    res.statusCode = 500;
+    res.send("Sorry. Something went wrong!");
   }
 });
 
