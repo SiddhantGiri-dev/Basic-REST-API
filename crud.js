@@ -21,7 +21,7 @@ export async function createUser (name, username, password) {
 }
 
 export async function updateUser (username, data) {
-    const updatedUser = await User.updateOne({username}, data).lean();
+    const result = await User.updateOne({username}, data).lean();
 
-    return updatedUser;
+    return result;
 }
