@@ -6,6 +6,12 @@ export async function getUsers(filter) {
     return users;
 }
 
+export async function getUser(username) {
+    const user = await User.findOne({username}).lean();
+
+    return user;
+}
+
 export async function createUser(name, username, password) {
     let user = new User({name, username, password});
 

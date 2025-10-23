@@ -1,6 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
-import { getUsers, createUser } from "./crud.js";
+import { getUsers, getUser, createUser } from "./crud.js";
 
 const app = express();
 const port = 3000;
@@ -41,7 +41,7 @@ app.route("/users")
 
     if (createdNewUser) {
       res.statusCode = 200;
-      res.json({user: createdNewUser});
+      res.json(createdNewUser);
     } else {
       res.statusCode = 500;
       res.send("Sorry. An unexpected error occured!");
@@ -49,6 +49,18 @@ app.route("/users")
   } else {
     res.statusCode = 400;
     res.send("New user's data not provided!");
+  }
+});
+
+app.get("/users/:username", async (req, res) => {
+  const user = await getUser(req.params.username);
+
+  if (user) {
+    res.statusCode = 200;
+    res.json(user);
+  } else {
+    res.statusCode = 400;
+    res.send("Couldn't find the user!");
   }
 });
 
